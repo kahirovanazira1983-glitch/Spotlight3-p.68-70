@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight Mega Games: 10 Интерактивных Игр + Музыка и Шпаргалка</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 35%, #4ECDC4 70%, #556270 100%);
+    --card-bg: #FFFFFF;
+    --primary: #FF4757;
+    --secondary: #1E90FF;
+    --accent: #FFA502;
+    --success: #2ED573;
+    --purple: #70A1FF;
+    --text: #2F3542;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(125deg, #ff9a9e 0%, #fecfef 25%, #a1c4fd 55%, #c2e9fb 80%, #84fab0 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Header & Controls */
+  .header-banner {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b, #f9d423, #00b09b, #96c93d);
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite;
+    color: white;
+    border-radius: 24px;
+    padding: 20px 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    text-align: center;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .header-banner h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .header-subtitle {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    opacity: 0.95;
+    font-weight: 500;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pill-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2f3542;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-music {
+    background: #2f3542;
+    color: #ffeaa7;
+    border: 2px solid #ffeaa7;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  .btn-music:hover {
+    transform: scale(1.05);
+    background: #1e272e;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .progress-bar-bg {
+    height: 18px;
+    background: #dfe4ea;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff9ff3, #feca57, #ff6b6b, #48dbfb, #1dd1a1);
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-radius: 12px;
+  }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .nav-btn {
+    background: white;
+    border: 3px solid transparent;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    color: #2f3542;
+  }
+
+  .nav-btn.active {
+    background: #ff4757;
+    color: white;
+    border-color: #ffeaa7;
+    transform: translateY(-2px);
+  }
+
+  .nav-btn.cheat { border-bottom: 4px solid #1e90ff; }
+  .nav-btn.gift { border-bottom: 4px solid #ffa502; }
+  .nav-btn.cert { border-bottom: 4px solid #2ed573; }
+  .nav-btn.bonus { border-bottom: 4px solid #a55eea; }
+
+  /* Sections */
+  .section-panel {
+    display: none;
+  }
+  .section-panel.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Game Cards */
+  .game-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .game-tab {
+    background: white;
+    border: 2px solid #dfe4ea;
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    transition: all 0.2s;
+  }
+
+  .game-tab.active {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border-color: #ffeaa7;
+    transform: scale(1.03);
+  }
+
+  .game-tab.completed {
+    background: #e3fcef;
+    border-color: #2ed573;
+    color: #1e824c;
+  }
+
+  .game-tab.completed.active {
+    background: linear-gradient(135deg, #2ed573, #1abc9c);
+    color: white;
+  }
+
+  .game-box {
+    background: white;
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border: 4px solid #ffeaa7;
+  }
+
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px dashed #dfe4ea;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .game-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ff4757;
+    margin: 0;
+  }
+
+  .game-reward {
+    background: #fff3cd;
+    color: #d35400;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  .question-card {
+    background: #f8f9fa;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-left: 6px solid #1e90ff;
+  }
+
+  .q-prompt {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .speak-btn {
+    background: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 6px rgba(30,144,255,0.3);
+  }
+
+  .speak-btn:active {
+    transform: scale(0.95);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: white;
+    border: 2px solid #ced6e0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    color: #2f3542;
+  }
+
+  .opt-btn:hover {
+    border-color: #1e90ff;
+    background: #f1f8ff;
+  }
+
+  .opt-btn.correct {
+    background: #2ed573;
+    color: white;
+    border-color: #2ed573;
+  }
+
+  .opt-btn.wrong {
+    background: #ff4757;
+    color: white;
+    border-color: #ff4757;
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* Word Builder / Sentence Scramble */
+  .word-bank, .answer-slot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+
+  .answer-slot {
+    background: #eef2f7;
+    border: 2px dashed #70a1ff;
+  }
+
+  .word-bank {
+    background: #fff9e6;
+    border: 2px solid #ffeaa7;
+  }
+
+  .chip {
+    background: #1e90ff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+
+  .chip.in-slot {
+    background: #ff6b81;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #ff9f43, #ff6b6b);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(255,107,107,0.3);
+    margin-top: 8px;
+  }
+
+  /* Cheat Sheet */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .cheat-card {
+    background: #fffdf5;
+    border: 3px solid #feca57;
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .cheat-card h3 {
+    margin-top: 0;
+    color: #e67e22;
+    border-bottom: 2px solid #ffeaa7;
+    padding-bottom: 6px;
+  }
+
+  .vocab-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95rem;
+  }
+
+  /* Gift Chest */
+  .chest-area {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .chest-emoji {
+    font-size: 5rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.3s;
+    user-select: none;
+  }
+
+  .chest-emoji:hover {
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  .sticker-collection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .sticker-item {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border: 3px solid #feca57;
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+  }
+
+  /* Certificate */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffdf7 0%, #fff3d6 100%);
+    border: 10px double #f39c12;
+    border-radius: 24px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  }
+
+  .cert-frame h2 {
+    color: #d35400;
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+  }
+
+  .cert-name-input {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid #e67e22;
+    background: transparent;
+    color: #2c3e50;
+    padding: 6px 12px;
+    margin: 10px 0;
+    width: 80%;
+    max-width: 360px;
+  }
+
+  /* Bonus DJ & Karaoke */
+  .dj-pad {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .dj-btn {
+    padding: 18px 10px;
+    border-radius: 18px;
+    border: none;
+    color: white;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: transform 0.1s;
+  }
+
+  .dj-btn:active {
+    transform: scale(0.94);
+  }
+
+  .feedback-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2f3542;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 999;
+    display: none;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #cert-printable, #cert-printable * { visibility: visible; }
+    #cert-printable {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header-banner">
+    <h1>🌈 MEGA ENGLISH: 10 ИГР + МУЗЫКА 🎶</h1>
+    <p class="header-subtitle">Яркий интерактивный тренажёр: слова, фразы, грамматика и призы!</p>
+    <div class="top-bar">
+      <div class="pill-badge">⭐ Звёзды: <span id="star-count">0</span> / 300</div>
+      <div class="pill-badge">🏆 Игр пройдено: <span id="games-done">0</span> / 10</div>
+      <button class="btn-music" id="music-toggle" onclick="toggleMusic()">🎵 Включить музыку</button>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span>🚀 Путь к Золотому Сертификату</span>
+      <span id="progress-label">0% (0 / 300 ⭐)</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('games', this)">🎮 10 Игр</button>
+    <button class="nav-btn cheat" onclick="switchTab('cheat', this)">📖 Шпаргалка (РУС)</button>
+    <button class="nav-btn gift" onclick="switchTab('gift', this)">🎁 Сундук Подарков</button>
+    <button class="nav-btn bonus" onclick="switchTab('bonus', this)">🎹 Музыкальный DJ-Пульт</button>
+    <button class="nav-btn cert" onclick="switchTab('cert', this)">🎓 Сертификат (300 ⭐)</button>
+  </div>
+
+  <!-- TAB 1: 10 GAMES -->
+  <div id="tab-games" class="section-panel active">
+    <div class="game-selector" id="game-selector"></div>
+    <div class="game-box" id="game-container"></div>
+  </div>
+
+  <!-- TAB 2: RUSSIAN CHEAT SHEET -->
+  <div id="tab-cheat" class="section-panel">
+    <div class="game-box">
+      <h2 style="color:#1e90ff; margin-top:0;">📖 Шпаргалка на русском языке с озвучкой</h2>
+      <p>Нажимай на кнопку <b>🔊 Слушать</b> рядом со словами и правилами, чтобы запомнить правильное произношение!</p>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h3>1. Знакомство и Приветствие</h3>
+          <div class="vocab-row"><span><b>Hello! / Hi!</b> — Привет!</span><button class="speak-btn" onclick="speak('Hello! Hi!')">🔊</button></div>
+          <div class="vocab-row"><span><b>What's your name?</b> — Как тебя зовут?</span><button class="speak-btn" onclick="speak('What is your name?')">🔊</button></div>
+          <div class="vocab-row"><span><b>My name is...</b> — Меня зовут...</span><button class="speak-btn" onclick="speak('My name is')">🔊</button></div>
+          <div class="vocab-row"><span><b>How old are you?</b> — Сколько тебе лет?</span><button class="speak-btn" onclick="speak('How old are you?')">🔊</button></div>
+          <div class="vocab-row"><span><b>I'm eight.</b> — Мне 8 лет.</span><button class="speak-btn" onclick="speak('I am eight')">🔊</button></div>
+        </div>
+
+        <div class="cheat-card">
+          <h3>2. Моя семья (My Family)</h3>
+          <div class="vocab-row"><span><b>Mummy / Mum</b> — Мама</span><button class="speak-btn" onclick="speak('Mummy')">🔊</button></div>
+          <div class="vocab-row"><span><b>Daddy / Dad</b> — Папа</span><button class="speak-btn" onclick="speak('Daddy')">🔊</button></div>
+          <div class="vocab-row"><span><b>Grandma</b> — Бабушка</span><button class="speak-btn" onclick="speak('Grandma')">🔊</button></div>
+          <div class="vocab-row"><span><b>Grandpa</b> — Дедушка</span><button class="speak-btn" onclick="speak('Grandpa')">🔊</button></div>
+          <div class="vocab-row"><span><b>Brother / Sister</b> — Брат / Сестра</span><button class="speak-btn" onclick="speak('Brother and sister')">🔊</button></div>
+        </div>
+
+        <div class="cheat-card">
+          <h3>3. Животные и действия (Can)</h3>
+          <div class="vocab-row"><span><b>A frog can jump.</b> — Лягушка умеет прыгать.</span><button class="speak-btn" onclick="speak('A frog can jump')">🔊</button></div>
+          <div class="vocab-row"><span><b>A fish can swim.</b> — Рыбка умеет плавать.</span><button class="speak-btn" onclick="speak('A fish can swim')">🔊</button></div>
+          <div class="vocab-row"><span><b>A bird can sing.</b> — Птичка умеет петь.</span><button class="speak-btn" onclick="speak('A bird can sing')">🔊</button></div>
+          <div class="vocab-row"><span><b>A chimp can dance.</b> — Шимпанзе умеет танцевать.</span><button class="speak-btn" onclick="speak('A chimp can dance')">🔊</button></div>
+          <div class="vocab-row"><span><b>I can run!</b> — Я умею бегать!</span><button class="speak-btn" onclick="speak('I can run!')">🔊</button></div>
+        </div>
+
+        <div class="cheat-card">
+          <h3>4. Еда и цвета (Food & Colours)</h3>
+          <div class="vocab-row"><span><b>I like apples!</b> — Я люблю яблоки!</span><button class="speak-btn" onclick="speak('I like apples!')">🔊</button></div>
+          <div class="vocab-row"><span><b>I don't like milk.</b> — Я не люблю молоко.</span><button class="speak-btn" onclick="speak('I do not like milk')">🔊</button></div>
+          <div class="vocab-row"><span><b>Yummy! / Yuck!</b> — Вкусно! / Фу!</span><button class="speak-btn" onclick="speak('Yummy! Yuck!')">🔊</button></div>
+          <div class="vocab-row"><span><b>Red, yellow, green, blue</b> — Красный, жёлтый, зелёный, синий</span><button class="speak-btn" onclick="speak('Red, yellow, green, blue')">🔊</button></div>
+        </div>
+
+        <div class="cheat-card">
+          <h3>5. Игрушки и предлоги (Toys & Places)</h3>
+          <div class="vocab-row"><span><b>Teddy bear</b> — Плюшевый мишка</span><button class="speak-btn" onclick="speak('Teddy bear')">🔊</button></div>
+          <div class="vocab-row"><span><b>Toy soldier</b> — Игрушечный солдатик</span><button class="speak-btn" onclick="speak('Toy soldier')">🔊</button></div>
+          <div class="vocab-row"><span><b>Ballerina</b> — Балерина</span><button class="speak-btn" onclick="speak('Ballerina')">🔊</button></div>
+          <div class="vocab-row"><span><b>In / On / Under</b> — В / На / Под</span><button class="speak-btn" onclick="speak('In, on, under')">🔊</button></div>
+        </div>
+
+        <div class="cheat-card">
+          <h3>6. Главные грамматические секреты</h3>
+          <p style="font-size:0.92rem; line-height:1.45;">
+            🔹 <b>I am (I'm)</b> — Я есть (про себя)<br>
+            🔹 <b>He is (He's)</b> — Он (про мальчика/папу)<br>
+            🔹 <b>She is (She's)</b> — Она (про девочку/маму)<br>
+            🔹 <b>It is (It's)</b> — Это / Оно (про предмет или животное)<br>
+            🔹 <b>Can</b> — Уметь (после <i>can</i> слово не меняется: <i>He can swim</i>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: GIFT CHEST -->
+  <div id="tab-gift" class="section-panel">
+    <div class="game-box chest-area">
+      <h2 style="color:#e67e22; margin-top:0;">🎁 Волшебный Сундук Подарков и Стикеров</h2>
+      <p>Каждые <b>50 звёзд</b> открывают новый редкий стикер и музыкальный сюрприз! Нажми на сундук:</p>
+      <div class="chest-emoji" id="chest-btn" onclick="openChest()">🧰</div>
+      <p id="chest-status" style="font-weight:800; font-size:1.1rem; color:#2f3542;">Набери хотя бы 50 ⭐, чтобы открыть первый подарок!</p>
+      <div class="sticker-collection" id="sticker-list"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: BONUS DJ & SOUND LAB -->
+  <div id="tab-bonus" class="section-panel">
+    <div class="game-box">
+      <h2 style="color:#8e44ad; margin-top:0;">🎹 Бонус: Музыкальный DJ-Пульт и Английское Караоке</h2>
+      <p>Нажимай на цветные кнопки, чтобы сочинять мелодию, слушать весёлые английские фразы и получать бонусные звёзды!</p>
+      <div class="dj-pad">
+        <button class="dj-btn" style="background:#ff4757;" onclick="playNote(261.63, 'Do - Red!')">🎵 DO (Красный)</button>
+        <button class="dj-btn" style="background:#ffa502;" onclick="playNote(293.66, 'Re - Orange!')">🎵 RE (Оранжевый)</button>
+        <button class="dj-btn" style="background:#eccc68; color:#2f3542;" onclick="playNote(329.63, 'Mi - Yellow!')">🎵 MI (Жёлтый)</button>
+        <button class="dj-btn" style="background:#2ed573;" onclick="playNote(349.23, 'Fa - Green!')">🎵 FA (Зелёный)</button>
+        <button class="dj-btn" style="background:#1e90ff;" onclick="playNote(392.00, 'Sol - Blue!')">🎵 SOL (Синий)</button>
+        <button class="dj-btn" style="background:#5352ed;" onclick="playNote(440.00, 'La - Purple!')">🎵 LA (Фиолетовый)</button>
+        <button class="dj-btn" style="background:#ff6b81;" onclick="playNote(493.88, 'Si - Pink!')">🎵 SI (Розовый)</button>
+        <button class="dj-btn" style="background:#2f3542;" onclick="playCelebrationMelody()">🎉 Супер-мелодия!</button>
+      </div>
+      <div style="margin-top:20px; background:#f8f9fa; padding:16px; border-radius:16px;">
+        <h3 style="margin-top:0;">🎤 Спой весёлую песенку (нажми, чтобы прослушать):</h3>
+        <p style="font-size:1.05rem; line-height:1.6;">
+          🎶 <i>"I can jump, I can run, learning English is so much fun!<br>
+          Red and yellow, green and blue, I am smart and so are you!"</i>
+        </p>
+        <button class="speak-btn" onclick="speak('I can jump, I can run, learning English is so much fun! Red and yellow, green and blue, I am smart and so are you!')">🔊 Прослушать песенку</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: CERTIFICATE -->
+  <div id="tab-cert" class="section-panel">
+    <div class="game-box">
+      <div class="cert-frame" id="cert-printable">
+        <div style="font-size:3rem;">🏆🌟🎓</div>
+        <h2>ПОЧЁТНЫЙ СЕРТИФИКАТ</h2>
+        <p style="font-size:1.1rem; font-weight:700; color:#57606f;">Награждается юный знаток английского языка</p>
+        <input type="text" class="cert-name-input" id="student-name" placeholder="Впиши своё имя здесь...">
+        <p style="font-size:1.15rem; margin:14px 0;">
+          За успешное прохождение <b>10 интерактивных игр</b>,<br>
+          отличное знание слов, фраз и грамматики!
+        </p>
+        <div style="font-size:1.5rem; font-weight:900; color:#e67e22; margin:12px 0;">
+          Результат: <span id="cert-stars">0</span> / 300 ⭐
+        </div>
+        <p id="cert-rank" style="font-weight:800; color:#2ed573; font-size:1.1rem;">Статус: Начинающий исследователь 🔍</p>
+        <p style="font-size:0.9rem; color:#747d8c; margin-top:20px;">Дата: <span id="cert-date"></span> • MEGA ENGLISH TRAINER</p>
+      </div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="action-btn" onclick="window.print()">🖨️ Распечатать или сохранить PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feedback-toast" id="toast"></div>
+
+<script>
+// --- STATE ---
+let totalStars = 0;
+const completedGames = new Set();
+let currentGameIndex = 0;
+let unlockedStickers = 0;
+const allStickers = [
+  "🦁 Храбрый Лев (50 ⭐)",
+  "🚀 Космическая Ракета (100 ⭐)",
+  "🦄 Волшебный Единорог (150 ⭐)",
+  "🎸 Рок-Звезда Английского (200 ⭐)",
+  "🐉 Золотой Дракон Знаний (250 ⭐)",
+  "👑 Корона Чемпиона 300 Звёзд! (300 ⭐)"
+];
+
+// --- AUDIO & SPEECH ---
+let audioCtx = null;
+let bgMusicInterval = null;
+let isMusicPlaying = false;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq, duration = 0.22, type = 'triangle', vol = 0.12) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSound() {
+  playTone(523.25, 0.14, 'sine', 0.15);
+  setTimeout(() => playTone(659.25, 0.14, 'sine', 0.15), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'sine', 0.18), 220);
+}
+
+function playErrorSound() {
+  playTone(220, 0.2, 'sawtooth', 0.1);
+  setTimeout(() => playTone(185, 0.25, 'sawtooth', 0.1), 150);
+}
+
+function playNote(freq, label) {
+  playTone(freq, 0.35, 'triangle', 0.18);
+  speak(label);
+  addStars(2, "Музыкальный бонус +2 ⭐");
+}
+
+function playCelebrationMelody() {
+  const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 1046.50];
+  notes.forEach((n, idx) => {
+    setTimeout(() => playTone(n, 0.2, 'triangle', 0.16), idx * 140);
+  });
+  speak("Awesome! You are a music star!");
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-toggle');
+  if (isMusicPlaying) {
+    clearInterval(bgMusicInterval);
+    isMusicPlaying = false;
+    btn.textContent = "🎵 Включить музыку";
+  } else {
+    initAudio();
+    isMusicPlaying = true;
+    btn.textContent = "⏸️ Пауза музыки";
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+    let step = 0;
+    bgMusicInterval = setInterval(() => {
+      playTone(melody[step % melody.length], 0.28, 'sine', 0.05);
+      step++;
+    }, 450);
+  }
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+// --- 10 GAMES DATA (30 stars each = 300 stars total) ---
+const gamesData = [
+  {
+    id: 0,
+    title: "Игра 1: Приветствие и Знакомство 👋",
+    type: "quiz",
+    questions: [
+      { prompt: "Как спросить по-английски «Как тебя зовут?»", audio: "What's your name?", options: ["What's your name?", "How old are you?", "Where are you?"], answer: 0 },
+      { prompt: "Выбери правильный ответ на вопрос: How old are you?", audio: "How old are you?", options: ["I'm nine.", "I'm fine, thanks.", "It's a cat."], answer: 0 },
+      { prompt: "Переведи: «Приятно познакомиться!»", audio: "Nice to meet you!", options: ["Nice to meet you!", "Good night!", "See you later!"], answer: 0 }
+    ]
+  },
+  {
+    id: 1,
+    title: "Игра 2: Радуга Цветов 🎨",
+    type: "quiz",
+    questions: [
+      { prompt: "Какого цвета спелый банан? 🍌", audio: "Yellow", options: ["Yellow", "Blue", "Black"], answer: 0 },
+      { prompt: "Какого цвета трава летом? 🌿", audio: "Green", options: ["Purple", "Green", "Pink"], answer: 1 },
+      { prompt: "Какого цвета пожарная машина? 🚒", audio: "Red", options: ["White", "Brown", "Red"], answer: 2 }
+    ]
+  },
+  {
+    id: 2,
+    title: "Игра 3: Моя Дружная Семья 👨‍👩‍👧‍👦",
+    type: "quiz",
+    questions: [
+      { prompt: "Кто такая «Grandma»?", audio: "Grandma", options: ["Сестра", "Бабушка", "Тётя"], answer: 1 },
+      { prompt: "Кто такой «Brother»?", audio: "Brother", options: ["Брат", "Дедушка", "Папа"], answer: 0 },
+      { prompt: "Выбери слово «Мамочка»:", audio: "Mummy", options: ["Daddy", "Mummy", "Baby"], answer: 1 }
+    ]
+  },
+  {
+    id: 3,
+    title: "Игра 4: Весёлые Животные 🐸",
+    type: "quiz",
+    questions: [
+      { prompt: "Кто говорит «Ribbit» и умеет высоко прыгать?", audio: "A frog", options: ["A fish", "A frog", "A horse"], answer: 1 },
+      { prompt: "Кто умеет летать и красиво петь? 🐦", audio: "A bird", options: ["A bird", "A chimp", "A dog"], answer: 0 },
+      { prompt: "Кто живёт в воде и отлично плавает? 🐠", audio: "A fish", options: ["A cat", "A rabbit", "A fish"], answer: 2 }
+    ]
+  },
+  {
+    id: 4,
+    title: "Игра 5: Что они умеют? (Can) 🤸",
+    type: "quiz",
+    questions: [
+      { prompt: "A horse can ... (Лошадка умеет бегать)", audio: "A horse can run", options: ["fly", "run", "sing"], answer: 1 },
+      { prompt: "Can a fish climb a tree? (Умеет ли рыбка лазать по деревьям?)", audio: "No, it can't", options: ["Yes, it can.", "No, it can't.", "Yes, I am."], answer: 1 },
+      { prompt: "I can ... like a ballerina! (Я умею танцевать!)", audio: "dance", options: ["dance", "swim", "bark"], answer: 0 }
+    ]
+  },
+  {
+    id: 5,
+    title: "Игра 6: Вкусняшки (Food) 🍕",
+    type: "quiz",
+    questions: [
+      { prompt: "Что означает слово «Yummy!»?", audio: "Yummy!", options: ["Фу, невкусно!", "Вкуснотища!", "Я хочу спать!"], answer: 1 },
+      { prompt: "Переведи: «Я люблю шоколадный торт»", audio: "I like chocolate cake", options: ["I like chocolate cake.", "I don't like apples.", "Give me milk."], answer: 0 },
+      { prompt: "Что дают коровы и любят котята? 🥛", audio: "Milk", options: ["Juice", "Milk", "Chips"], answer: 1 }
+    ]
+  },
+  {
+    id: 6,
+    title: "Игра 7: Сундук с Игрушками 🧸",
+    type: "quiz",
+    questions: [
+      { prompt: "Как называется плюшевый мишка?", audio: "Teddy bear", options: ["Toy soldier", "Teddy bear", "Jack-in-the-box"], answer: 1 },
+      { prompt: "Кто кружится на пуантах в музыкальной шкатулке?", audio: "Ballerina", options: ["Ballerina", "Robot", "Puppet"], answer: 0 },
+      { prompt: "Где мячик? «The ball is UNDER the table»", audio: "Under the table", options: ["На столе", "Под столом", "В коробке"], answer: 1 }
+    ]
+  },
+  {
+    id: 7,
+    title: "Игра 8: Собери Фразу 🧩",
+    type: "builder",
+    tasks: [
+      { hint: "Собери: «Я умею плавать»", audio: "I can swim", words: ["swim", "I", "can"], correct: "I can swim" },
+      { hint: "Собери: «Это плюшевый мишка»", audio: "It is a teddy bear", words: ["teddy bear", "is", "It", "a"], correct: "It is a teddy bear" },
+      { hint: "Собери: «Я люблю бананы»", audio: "I like bananas", words: ["bananas", "like", "I"], correct: "I like bananas" }
+    ]
+  },
+  {
+    id: 8,
+    title: "Игра 9: Аудио-Детектив 🎧",
+    type: "quiz",
+    questions: [
+      { prompt: "Нажми «Слушать» и выбери услышанное слово:", audio: "Elephant", hideAudioText: true, options: ["Elephant (Слон)", "Tiger (Тигр)", "Monkey (Обезьяна)"], answer: 0 },
+      { prompt: "Нажми «Слушать» и угадай погоду:", audio: "It's sunny!", hideAudioText: true, options: ["Идёт дождь", "Солнечно!", "Холодно!"], answer: 1 },
+      { prompt: "Нажми «Слушать» и выбери число:", audio: "Seven", hideAudioText: true, options: ["5 (Five)", "7 (Seven)", "10 (Ten)"], answer: 1 }
+    ]
+  },
+  {
+    id: 9,
+    title: "Игра 10: Супер-Блиц Чемпиона 🏆",
+    type: "quiz",
+    questions: [
+      { prompt: "Выбери правильное слово: She ___ my sister.", audio: "She is my sister", options: ["am", "is", "are"], answer: 1 },
+      { prompt: "Сколько лап у двух собак? (Two dogs have ___ legs)", audio: "Eight", options: ["Six", "Eight", "Four"], answer: 1 },
+      { prompt: "Как попрощаться по-английски?", audio: "Goodbye!", options: ["Hello!", "Goodbye!", "Thank you!"], answer: 1 }
+    ]
+  }
+];
+
+// --- RENDER & LOGIC ---
+function renderGameSelector() {
+  const selector = document.getElementById('game-selector');
+  selector.innerHTML = '';
+  gamesData.forEach((g, idx) => {
+    const btn = document.createElement('div');
+    btn.className = 'game-tab' + (idx === currentGameIndex ? ' active' : '') + (completedGames.has(idx) ? ' completed' : '');
+    btn.innerHTML = `${completedGames.has(idx) ? '✅ ' : '🎯 '}${g.title.split(':')[0]}<br><small style="font-weight:500;">${g.title.split(':')[1] || ''}</small>`;
+    btn.onclick = () => {
+      currentGameIndex = idx;
+      renderGameSelector();
+      renderCurrentGame();
+    };
+    selector.appendChild(btn);
+  });
+}
+
+let gameProgressState = {};
+
+function renderCurrentGame() {
+  const game = gamesData[currentGameIndex];
+  const container = document.getElementById('game-container');
+  const isDone = completedGames.has(game.id);
+
+  let html = `
+    <div class="game-header">
+      <h2 class="game-title">${game.title}</h2>
+      <span class="game-reward">${isDone ? '✅ Пройдено (+30 ⭐)' : 'Награда: +30 ⭐'}</span>
+    </div>
+  `;
+
+  if (!gameProgressState[game.id]) {
+    gameProgressState[game.id] = { solved: [false, false, false] };
+  }
+
+  if (game.type === 'quiz') {
+    game.questions.forEach((q, qIdx) => {
+      const solved = gameProgressState[game.id].solved[qIdx];
+      html += `
+        <div class="question-card">
+          <div class="q-prompt">
+            <span>${qIdx + 1}. ${q.prompt}</span>
+            <button class="speak-btn" onclick="speak('${q.audio.replace(/'/g, "\'")}')">🔊 Слушать</button>
+          </div>
+          <div class="options-grid">
+            ${q.options.map((opt, oIdx) => `
+              <button class="opt-btn ${solved && oIdx === q.answer ? 'correct' : ''}"
+                      onclick="checkQuizAnswer(${game.id}, ${qIdx}, ${oIdx}, this)">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    });
+  } else if (game.type === 'builder') {
+    game.tasks.forEach((t, tIdx) => {
+      const solved = gameProgressState[game.id].solved[tIdx];
+      html += `
+        <div class="question-card" id="builder-card-${tIdx}">
+          <div class="q-prompt">
+            <span>${tIdx + 1}. ${t.hint}</span>
+            <button class="speak-btn" onclick="speak('${t.audio}')">🔊 Подсказка</button>
+          </div>
+          <div class="answer-slot" id="slot-${tIdx}">
+            ${solved ? `<span class="chip in-slot">${t.correct} ✅</span>` : ''}
+          </div>
+          <div class="word-bank" id="bank-${tIdx}">
+            ${solved ? '' : t.words.map((w, wIdx) => `<span class="chip" onclick="moveChip(this, ${tIdx}, '${t.correct}', ${game.id})">${w}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  container.innerHTML = html;
+}
+
+function checkQuizAnswer(gameId, qIdx, oIdx, btnEl) {
+  const game = gamesData[gameId];
+  const q = game.questions[qIdx];
+  if (gameProgressState[gameId].solved[qIdx]) return;
+
+  if (oIdx === q.answer) {
+    btnEl.classList.add('correct');
+    gameProgressState[gameId].solved[qIdx] = true;
+    playSuccessSound();
+    speak(q.audio);
+    addStars(10, "Верно! +10 ⭐");
+    checkGameCompletion(gameId);
+  } else {
+    btnEl.classList.add('wrong');
+    playErrorSound();
+    showToast("Попробуй ещё раз! 💪");
+    setTimeout(() => btnEl.classList.remove('wrong'), 500);
+  }
+}
+
+function moveChip(chipEl, tIdx, correctStr, gameId) {
+  const slot = document.getElementById(`slot-${tIdx}`);
+  const bank = document.getElementById(`bank-${tIdx}`);
+
+  if (chipEl.parentElement === bank) {
+    chipEl.classList.add('in-slot');
+    slot.appendChild(chipEl);
+  } else {
+    chipEl.classList.remove('in-slot');
+    bank.appendChild(chipEl);
+  }
+
+  const currentWords = Array.from(slot.children).map(c => c.textContent.trim()).join(' ');
+  if (currentWords === correctStr) {
+    gameProgressState[gameId].solved[tIdx] = true;
+    slot.innerHTML = `<span class="chip in-slot">${correctStr} ✅</span>`;
+    bank.innerHTML = '';
+    playSuccessSound();
+    speak(correctStr);
+    addStars(10, "Отличная фраза! +10 ⭐");
+    checkGameCompletion(gameId);
+  }
+}
+
+function checkGameCompletion(gameId) {
+  const allSolved = gameProgressState[gameId].solved.every(Boolean);
+  if (allSolved && !completedGames.has(gameId)) {
+    completedGames.add(gameId);
+    document.getElementById('games-done').textContent = completedGames.size;
+    renderGameSelector();
+    renderCurrentGame();
+    showToast("🎉 Игра полностью пройдена!");
+  }
+}
+
+function addStars(amount, msg) {
+  totalStars = Math.min(300, totalStars + amount);
+  document.getElementById('star-count').textContent = totalStars;
+  document.getElementById('cert-stars').textContent = totalStars;
+
+  const pct = Math.round((totalStars / 300) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `${pct}% (${totalStars} / 300 ⭐)`;
+
+  updateCertRank();
+  updateChestStatus();
+  if (msg) showToast(msg);
+}
+
+function updateChestStatus() {
+  const available = Math.floor(totalStars / 50);
+  const statusEl = document.getElementById('chest-status');
+  if (available > unlockedStickers) {
+    statusEl.innerHTML = `✨ Ура! Доступен новый подарок (${unlockedStickers + 1} из 6)! Нажми на сундук!`;
+    statusEl.style.color = "#2ed573";
+  } else if (unlockedStickers >= 6) {
+    statusEl.innerHTML = "🏆 Все 6 волшебных подарков открыты! Ты супер-чемпион!";
+  } else {
+    const nextGoal = (unlockedStickers + 1) * 50;
+    statusEl.innerHTML = `Открыто подарков: ${unlockedStickers} / 6. До следующего подарка нужно ${nextGoal} ⭐!`;
+    statusEl.style.color = "#2f3542";
+  }
+}
+
+function openChest() {
+  const available = Math.floor(totalStars / 50);
+  if (available > unlockedStickers && unlockedStickers < allStickers.length) {
+    const sticker = allStickers[unlockedStickers];
+    unlockedStickers++;
+    const list = document.getElementById('sticker-list');
+    const div = document.createElement('div');
+    div.className = 'sticker-item';
+    div.textContent = sticker;
+    list.appendChild(div);
+    playCelebrationMelody();
+    showToast(`🎁 Новый подарок: ${sticker}`);
+    updateChestStatus();
+  } else {
+    playErrorSound();
+    showToast("Набери больше звёзд в играх, чтобы открыть подарок! ⭐");
+  }
+}
+
+function updateCertRank() {
+  const rankEl = document.getElementById('cert-rank');
+  if (totalStars >= 300) {
+    rankEl.textContent = "Статус: АБСОЛЮТНЫЙ ЧЕМПИОН 300 ЗВЁЗД! 👑";
+  } else if (totalStars >= 200) {
+    rankEl.textContent = "Статус: Мастер Английского Языка 🚀";
+  } else if (totalStars >= 100) {
+    rankEl.textContent = "Статус: Уверенный Знаток ⭐";
+  } else {
+    rankEl.textContent = "Статус: Начинающий исследователь 🔍";
+  }
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.style.display = 'block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    t.style.display = 'none';
+  }, 2400);
+}
+
+// Init
+document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ru-RU');
+renderGameSelector();
+renderCurrentGame();
+</script>
+</body>
+</html>
